@@ -100,15 +100,21 @@ export default function Contact() {
     };
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/contact/submit/",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-        }
+      const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+if (!API_BASE_URL) {
+  throw new Error("Backend API URL is not configured.");
+}
+
+const response = await fetch(
+  `${API_BASE_URL.replace(/\/$/, "")}/api/contact/submit/`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  }
       );
 
       const data = await response.json();
